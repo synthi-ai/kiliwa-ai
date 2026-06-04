@@ -1,0 +1,626 @@
+@import "tailwindcss";
+@source "../src/**/*.{html,ts}";
+@source inline("bg-kiliwa-teal/10 bg-kiliwa-teal/15 bg-kiliwa-coral/10 bg-kiliwa-coral/15 bg-kiliwa-gold/10 bg-kiliwa-gold/15 text-kiliwa-teal text-kiliwa-coral text-kiliwa-gold bg-kiliwa-teal bg-kiliwa-coral bg-kiliwa-gold");
+
+@custom-variant dark (&:is(.dark *));
+
+/* ====================== KILIWA AI DESIGN SYSTEM ====================== */
+
+:root {
+  /* Brand Colors */
+  --kiliwa-navy: #0a1428;
+  --kiliwa-navy-light: #0f1c3a;
+  --kiliwa-navy-medium: #132347;
+  --kiliwa-teal: #00c4b4;
+  --kiliwa-teal-dark: #00a89a;
+  --kiliwa-coral: #cc4a2b;
+  --kiliwa-coral-light: #e05a3a;
+  --kiliwa-gold: #f4a261;
+  --kiliwa-gold-bright: #fac200;
+  --kiliwa-cream: #faf6f0;
+
+  /* Semantic tokens */
+  --background: #0a1428;
+  --foreground: #f0f0f0;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-foreground: #f0f0f0;
+  --popover: #132347;
+  --popover-foreground: #f0f0f0;
+  --primary: #00c4b4;
+  --primary-foreground: #0a1428;
+  --secondary: rgba(255, 255, 255, 0.08);
+  --secondary-foreground: #f0f0f0;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: rgba(255, 255, 255, 0.55);
+  --accent: #cc4a2b;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #00c4b4;
+  --radius: 0.75rem;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Instrument Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Kiliwa brand colors exposed to Tailwind */
+  --color-kiliwa-navy: #0a1428;
+  --color-kiliwa-navy-light: #0f1c3a;
+  --color-kiliwa-navy-medium: #132347;
+  --color-kiliwa-teal: #00c4b4;
+  --color-kiliwa-teal-dark: #00a89a;
+  --color-kiliwa-coral: #cc4a2b;
+  --color-kiliwa-coral-light: #e05a3a;
+  --color-kiliwa-gold: #f4a261;
+  --color-kiliwa-gold-bright: #fac200;
+  --color-kiliwa-cream: #faf6f0;
+}
+
+/* ====================== BASE STYLES ====================== */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--kiliwa-navy);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(0, 196, 180, 0.3);
+    color: #ffffff;
+  }
+}
+
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--kiliwa-teal), var(--kiliwa-coral));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--kiliwa-gold), var(--kiliwa-coral));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-teal {
+  background: linear-gradient(135deg, var(--kiliwa-teal), #60e0d0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ====================== BACKGROUNDS ====================== */
+
+/* Wax-inspired pattern overlay */
+.kiliwa-wax-bg {
+  position: relative;
+  background-color: var(--kiliwa-navy);
+}
+
+.kiliwa-wax-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/kiliwa-wax-background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.kiliwa-wax-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(0, 196, 180, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(204, 74, 43, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(244, 162, 97, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Noise texture */
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hero gradient background */
+.hero-gradient {
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(0, 196, 180, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 70%, rgba(204, 74, 43, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(244, 162, 97, 0.05) 0%, transparent 70%),
+    linear-gradient(180deg, var(--kiliwa-navy) 0%, var(--kiliwa-navy-light) 100%);
+}
+
+/* Section backgrounds */
+.section-dark {
+  background: linear-gradient(180deg, var(--kiliwa-navy) 0%, var(--kiliwa-navy-light) 100%);
+}
+
+.section-gold {
+  background: linear-gradient(135deg, var(--kiliwa-gold) 0%, var(--kiliwa-gold-bright) 100%);
+}
+
+.section-teal-subtle {
+  background: linear-gradient(180deg,
+    var(--kiliwa-navy) 0%,
+    rgba(0, 196, 180, 0.05) 50%,
+    var(--kiliwa-navy) 100%);
+}
+
+/* ====================== GLASS MORPHISM ====================== */
+
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.glass-navbar {
+  background: rgba(10, 20, 40, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ====================== BUTTONS ====================== */
+
+.btn-primary {
+  background: var(--kiliwa-coral);
+  color: white;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  background: var(--kiliwa-teal-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(0, 196, 180, 0.25);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-secondary:hover {
+  border-color: var(--kiliwa-teal);
+  color: var(--kiliwa-teal);
+  transform: translateY(-1px);
+}
+
+.btn-teal {
+  background: var(--kiliwa-teal);
+  color: var(--kiliwa-navy);
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-teal:hover {
+  background: #00d6c6;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 25px rgba(0, 196, 180, 0.3);
+}
+
+/* Fade in up */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.animate-delay-100 { animation-delay: 0.1s; }
+.animate-delay-200 { animation-delay: 0.2s; }
+.animate-delay-300 { animation-delay: 0.3s; }
+.animate-delay-400 { animation-delay: 0.4s; }
+.animate-delay-500 { animation-delay: 0.5s; }
+.animate-delay-600 { animation-delay: 0.6s; }
+.animate-delay-800 { animation-delay: 0.8s; }
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-10px) rotate(1deg); }
+  66% { transform: translateY(-5px) rotate(-1deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 6s ease-in-out 2s infinite;
+}
+
+.animate-float-slow {
+  animation: float 8s ease-in-out 1s infinite;
+}
+
+/* Waveform bars animation */
+@keyframes waveform {
+  0%, 100% { height: 20%; }
+  25% { height: 60%; }
+  50% { height: 100%; }
+  75% { height: 40%; }
+}
+
+@keyframes waveform-alt {
+  0%, 100% { height: 40%; }
+  25% { height: 80%; }
+  50% { height: 30%; }
+  75% { height: 90%; }
+}
+
+/* Gradient orb animation */
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(30px, -30px) scale(1.05);
+  }
+  50% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+  75% {
+    transform: translate(10px, -10px) scale(1.02);
+  }
+}
+
+.animate-orb {
+  animation: orbFloat 15s ease-in-out infinite;
+}
+
+.animate-orb-delayed {
+  animation: orbFloat 18s ease-in-out 3s infinite;
+}
+
+.animate-orb-slow {
+  animation: orbFloat 22s ease-in-out 5s infinite;
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* Rotate slow */
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-rotate-slow {
+  animation: rotateSlow 60s linear infinite;
+}
+
+/* Scale in */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.6s ease forwards;
+}
+
+/* Slide in from left */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.7s ease forwards;
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.7s ease forwards;
+}
+
+/* Typing cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+/* ====================== AFRICAN GEOMETRIC PATTERNS (SVG) ====================== */
+
+.african-pattern-border {
+  position: relative;
+}
+
+.african-pattern-border::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 600px;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--kiliwa-teal) 0px,
+    var(--kiliwa-teal) 8px,
+    transparent 8px,
+    transparent 12px,
+    var(--kiliwa-coral) 12px,
+    var(--kiliwa-coral) 20px,
+    transparent 20px,
+    transparent 24px,
+    var(--kiliwa-gold) 24px,
+    var(--kiliwa-gold) 32px,
+    transparent 32px,
+    transparent 36px
+  );
+  border-radius: 2px;
+}
+
+/* Kente-inspired divider */
+.kente-divider {
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--kiliwa-teal) 0px,
+    var(--kiliwa-teal) 20px,
+    var(--kiliwa-gold) 20px,
+    var(--kiliwa-gold) 40px,
+    var(--kiliwa-coral) 40px,
+    var(--kiliwa-coral) 60px,
+    var(--kiliwa-navy-medium) 60px,
+    var(--kiliwa-navy-medium) 80px
+  );
+  border-radius: 3px;
+}
+
+/* ====================== SCROLLBAR ====================== */
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--kiliwa-navy);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.container-kiliwa {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Card hover glow effect */
+.card-glow {
+  position: relative;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, var(--kiliwa-teal), var(--kiliwa-coral));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.card-glow:hover::before {
+  opacity: 0.15;
+}
+
+/* Badge styles */
+.badge-teal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(0, 196, 180, 0.12);
+  color: var(--kiliwa-teal);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid rgba(0, 196, 180, 0.2);
+}
+
+.badge-coral {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(204, 74, 43, 0.12);
+  color: var(--kiliwa-coral-light);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid rgba(204, 74, 43, 0.2);
+}
+
+.badge-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: rgba(244, 162, 97, 0.12);
+  color: var(--kiliwa-gold);
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1px solid rgba(244, 162, 97, 0.2);
+}
+
+/* Responsive pattern background for mobile */
+@media (max-width: 768px) {
+  .hero-gradient {
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(0, 196, 180, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 80%, rgba(204, 74, 43, 0.06) 0%, transparent 60%),
+      linear-gradient(180deg, var(--kiliwa-navy) 0%, var(--kiliwa-navy-light) 100%);
+  }
+
+  .animate-float,
+  .animate-float-delayed,
+  .animate-float-slow {
+    animation: none;
+  }
+}

@@ -1,0 +1,78 @@
+<!-- ====================== PRODUCTS SECTION ====================== -->
+<section class="relative py-24 px-4 kiliwa-wax-bg">
+  <div class="container-kiliwa relative z-10">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold font-display text-white mb-6">
+        AI Products Built for
+        <span class="text-gradient">African Languages</span>
+      </h2>
+      <p class="text-white/60 text-lg leading-relaxed">
+        From speech recognition to machine translation, our APIs are purpose-built
+        to understand the linguistic diversity of the African continent.
+      </p>
+    </div>
+
+    <!-- Product Cards -->
+    <div class="grid md:grid-cols-3 gap-6 mb-20">
+      @for (product of products; track product.title) {
+        <div class="glass-card p-8 group card-glow">
+          <!-- Icon & Badge -->
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center"
+                 [class]="'bg-kiliwa-' + product.accentColor + '/15'">
+              <lucide-icon [img]="product.icon" [size]="24" [class]="'text-kiliwa-' + product.accentColor"></lucide-icon>
+            </div>
+            <span [class]="product.badgeClass">{{ product.badge }}</span>
+          </div>
+
+          <!-- Content -->
+          <h3 class="text-xl font-bold font-display text-white mb-1">{{ product.title }}</h3>
+          <p class="text-sm mb-4" [class]="'text-kiliwa-' + product.accentColor">{{ product.subtitle }}</p>
+          <p class="text-white/60 text-sm leading-relaxed mb-6">{{ product.description }}</p>
+
+          <!-- Features -->
+          <ul class="space-y-3 mb-6">
+            @for (feature of product.features; track feature) {
+              <li class="flex items-center gap-3 text-sm text-white/70">
+                <span class="w-1.5 h-1.5 rounded-full flex-shrink-0" [class]="'bg-kiliwa-' + product.accentColor"></span>
+                {{ feature }}
+              </li>
+            }
+          </ul>
+
+          <!-- CTA -->
+          <a routerLink="/docs" class="inline-flex items-center gap-2 text-sm font-medium transition-all group-hover:gap-3"
+             [class]="'text-kiliwa-' + product.accentColor">
+            Learn more
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+        </div>
+      }
+    </div>
+
+    <!-- Delivery Modes -->
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-10">
+        <h3 class="text-2xl font-bold font-display text-white mb-3">Delivery Modes</h3>
+        <p class="text-white/50">Choose the integration that fits your workflow</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        @for (mode of deliveryModes; track mode.title) {
+          <div class="glass-card p-6 flex items-start gap-4">
+            <div class="w-10 h-10 rounded-lg bg-kiliwa-teal/10 flex items-center justify-center flex-shrink-0">
+              <lucide-icon [img]="mode.icon" [size]="20" class="text-kiliwa-teal"></lucide-icon>
+            </div>
+            <div>
+              <h4 class="text-white font-semibold mb-1">{{ mode.title }}</h4>
+              <p class="text-white/50 text-sm leading-relaxed">{{ mode.description }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Kente divider -->
+<div class="kente-divider"></div>

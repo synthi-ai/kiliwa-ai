@@ -1,0 +1,39 @@
+<div class="absolute inset-0 overflow-hidden">
+  <!-- Base gradient -->
+  <div class="absolute inset-0 hero-gradient"></div>
+
+  <!-- Animated gradient orbs -->
+  <div class="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-kiliwa-teal/8 blur-[120px] animate-orb"></div>
+  <div class="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-kiliwa-coral/6 blur-[100px] animate-orb-delayed"></div>
+  <div class="absolute top-[30%] right-[20%] w-[400px] h-[400px] rounded-full bg-kiliwa-gold/5 blur-[80px] animate-orb-slow"></div>
+
+  <!-- Geometric grid pattern (subtle) -->
+  <div class="absolute inset-0 opacity-[0.03]"
+       style="background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px); background-size: 60px 60px;">
+  </div>
+
+  <!-- African-inspired concentric circles decoration -->
+  <div class="absolute top-[15%] right-[8%] w-[300px] h-[300px] opacity-[0.06] hidden lg:block">
+    <div class="absolute inset-0 rounded-full border-2 border-kiliwa-teal animate-pulse-glow"></div>
+    <div class="absolute inset-[20%] rounded-full border border-kiliwa-coral/50"></div>
+    <div class="absolute inset-[40%] rounded-full border border-kiliwa-gold/30"></div>
+  </div>
+
+  <!-- Waveform visualization (center) -->
+  <div class="absolute bottom-[20%] left-1/2 -translate-x-1/2 flex items-end gap-[3px] h-[120px] opacity-20 hidden md:flex">
+    @for (bar of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28]; track bar) {
+      <div
+        class="w-[3px] rounded-full"
+        [style.height.%]="30 + (bar % 7) * 10"
+        [style.animation]="'waveform ' + (1.2 + (bar % 5) * 0.3) + 's ease-in-out ' + (bar * 0.08) + 's infinite'"
+        [style.background]="bar % 3 === 0 ? 'var(--kiliwa-coral)' : bar % 3 === 1 ? 'var(--kiliwa-teal)' : 'var(--kiliwa-gold)'"
+      ></div>
+    }
+  </div>
+
+  <!-- Noise overlay -->
+  <div class="absolute inset-0 noise-overlay"></div>
+
+  <!-- Bottom gradient fade -->
+  <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-kiliwa-navy to-transparent"></div>
+</div>

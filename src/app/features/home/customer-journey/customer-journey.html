@@ -1,0 +1,117 @@
+<!-- ====================== APPROACH SECTION (Gold background) ====================== -->
+<section class="relative py-24 px-4 overflow-hidden">
+  <!-- Gold background -->
+  <div class="absolute inset-0 bg-gradient-to-br from-kiliwa-gold via-kiliwa-gold-bright to-kiliwa-gold"></div>
+
+  <!-- Subtle pattern overlay -->
+  <div class="absolute inset-0 opacity-10"
+       style="background-image: radial-gradient(circle, #0a1428 1px, transparent 1px); background-size: 20px 20px;">
+  </div>
+
+  <div class="container-kiliwa relative z-10">
+    <div class="max-w-5xl mx-auto">
+      <!-- Section Header -->
+      <div class="mb-12">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold font-display text-kiliwa-navy leading-tight mb-4">
+          The Future of Language AI<br/>is Resource-Efficient
+        </h2>
+        <p class="text-kiliwa-navy/70 text-lg max-w-2xl leading-relaxed">
+          We believe that building AI for Africa requires a fundamentally different approach —
+          one that prioritizes efficiency, linguistic diversity, and local context.
+        </p>
+      </div>
+
+      <!-- Approach Steps -->
+      <div class="grid md:grid-cols-3 gap-8">
+        @for (item of approaches; track item.number) {
+          <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 border border-white/30">
+            <div class="text-4xl font-bold font-display text-kiliwa-navy/20 mb-3">{{ item.number }}</div>
+            <h3 class="text-xl font-bold font-display text-kiliwa-navy mb-3">{{ item.title }}</h3>
+            <p class="text-kiliwa-navy/70 text-sm leading-relaxed">{{ item.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Kente divider -->
+<div class="kente-divider"></div>
+
+<!-- ====================== ECOSYSTEM SECTION ====================== -->
+<section class="relative py-24 px-4 kiliwa-wax-bg">
+  <div class="container-kiliwa relative z-10">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+        Powered by Community & Research
+      </h2>
+      <p class="text-white/60 text-lg">
+        Behind Kiliwa AI is a growing ecosystem of researchers, engineers, and partners committed to advancing AI in Africa.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-20">
+      @for (item of ecosystemItems; track item.title) {
+        <div class="glass-card p-8 text-center group">
+          <div class="w-14 h-14 rounded-2xl bg-kiliwa-teal/10 flex items-center justify-center mx-auto mb-6">
+            <lucide-icon [img]="item.icon" [size]="28" class="text-kiliwa-teal"></lucide-icon>
+          </div>
+          <h3 class="text-xl font-bold font-display text-white mb-3">{{ item.title }}</h3>
+          <p class="text-white/50 text-sm leading-relaxed mb-6">{{ item.description }}</p>
+          <a [routerLink]="item.link" class="text-kiliwa-teal text-sm font-medium inline-flex items-center gap-2 group-hover:gap-3 transition-all">
+            {{ item.linkText }}
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ====================== FINAL CTA SECTION ====================== -->
+<section class="relative py-24 px-4 overflow-hidden">
+  <!-- Background -->
+  <div class="absolute inset-0 hero-gradient"></div>
+
+  <!-- Decorative orbs -->
+  <div class="absolute top-0 left-[10%] w-[300px] h-[300px] bg-kiliwa-teal/5 rounded-full blur-[80px] animate-orb"></div>
+  <div class="absolute bottom-0 right-[10%] w-[300px] h-[300px] bg-kiliwa-coral/5 rounded-full blur-[80px] animate-orb-delayed"></div>
+
+  <div class="container-kiliwa relative z-10 text-center">
+    <div class="max-w-3xl mx-auto">
+      <!-- African pattern border top -->
+      <div class="kente-divider max-w-xs mx-auto mb-12 rounded-full"></div>
+
+      <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold font-display text-white mb-6 text-balance">
+        Ready to Build with <span class="text-gradient">African AI?</span>
+      </h2>
+      <p class="text-white/60 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+        Join hundreds of developers and enterprises already using Kiliwa AI
+        to power the next generation of language technology in Africa.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+        <a routerLink="/signup" class="btn-primary text-base !py-3.5 !px-8">
+          Start Building Free
+          <lucide-icon [img]="ArrowRight" [size]="20"></lucide-icon>
+        </a>
+        <a routerLink="/demo" class="btn-secondary text-base !py-3.5 !px-8">
+          Talk to Sales
+        </a>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="glass-card max-w-md mx-auto p-1 flex items-center">
+        <input
+          type="email"
+          placeholder="Enter your email"
+          class="flex-1 bg-transparent border-0 outline-none text-white placeholder-white/40 px-4 py-3 text-sm"
+        />
+        <button class="btn-teal !py-2.5 !px-5 text-sm whitespace-nowrap">
+          Subscribe
+        </button>
+      </div>
+      <p class="text-white/30 text-xs mt-3">Get product updates and research highlights. No spam.</p>
+    </div>
+  </div>
+</section>
