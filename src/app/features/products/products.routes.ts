@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 export const PRODUCTS_ROUTES: Routes = [
+  { path: '', redirectTo: 'speech', pathMatch: 'full' },
   {
     path: 'speech',
     loadComponent: () => import('./speech-page/speech-page').then(m => m.SpeechPage),

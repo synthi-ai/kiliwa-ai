@@ -80,6 +80,56 @@ const ROUTE_SEO: Record<string, SeoData> = {
     keywords:
       'African NLP research, speech recognition papers, machine translation Africa, open datasets African languages',
   },
+  '/docs': {
+    title: 'Developer Documentation — Kiliwa AI',
+    description:
+      'API references, SDKs, quick start guides, and code samples for Kiliwa AI Speech, NLP, and Translation APIs.',
+    keywords: 'Kiliwa API docs, African AI SDK, speech API reference, NLP API documentation',
+  },
+  '/signup': {
+    title: 'Sign Up — Kiliwa AI',
+    description:
+      'Create a free Kiliwa AI account. Get instant access to Speech, NLP, and Translation APIs with a generous free tier.',
+  },
+  '/demo': {
+    title: 'Book a Demo — Kiliwa AI',
+    description:
+      'Schedule a personalized demo of Kiliwa AI. See our Speech, NLP, and Translation APIs in action with your use case.',
+  },
+  '/careers': {
+    title: 'Careers — Kiliwa AI',
+    description:
+      'Join the Kiliwa AI team. Open positions in ML research, engineering, and developer relations across Nairobi, Lagos, Cape Town, and Accra.',
+    keywords: 'Kiliwa AI careers, AI jobs Africa, machine learning jobs Nairobi, NLP engineer Lagos',
+  },
+  '/blog': {
+    title: 'Blog — Kiliwa AI',
+    description:
+      'Product updates, engineering insights, research highlights, and case studies from the Kiliwa AI team.',
+  },
+  '/status': {
+    title: 'API Status — Kiliwa AI',
+    description: 'Real-time status and uptime monitoring for all Kiliwa AI API services.',
+  },
+  '/privacy': {
+    title: 'Privacy Policy — Kiliwa AI',
+    description:
+      'How Kiliwa AI collects, uses, and protects your data. POPIA, NDPR, GDPR, and AU Convention compliant.',
+  },
+  '/terms': {
+    title: 'Terms of Service — Kiliwa AI',
+    description: 'Terms and conditions for using the Kiliwa AI platform and APIs.',
+  },
+  '/security': {
+    title: 'Security — Kiliwa AI',
+    description:
+      'Enterprise-grade security at Kiliwa AI. SOC 2 certified, AES-256 encryption, African data residency, and zero data retention.',
+  },
+  '/compliance': {
+    title: 'Compliance — Kiliwa AI',
+    description:
+      'Data protection compliance across Africa. POPIA, NDPR, Kenya DPA, GDPR, and AU Convention adherence.',
+  },
   '/404': {
     title: 'Page Not Found — Kiliwa AI',
     description: 'The page you are looking for does not exist.',
