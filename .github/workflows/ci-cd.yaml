@@ -12,7 +12,7 @@ concurrency:
 
 env:
   HARBOR_PROJECT: synthi-ai
-  IMAGE_NAME: market-insight-vitrine
+  IMAGE_NAME: kiliwa-ai
   NODE_VERSION: '22'
 
 jobs:
