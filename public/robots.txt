@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /404
+
+Host: https://kiliwa.ai
+Sitemap: https://kiliwa.ai/sitemap.xml
