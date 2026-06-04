@@ -1,0 +1,133 @@
+<main class="min-h-screen bg-kiliwa-navy">
+
+  <section class="relative py-32 px-4 overflow-hidden">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="absolute top-[20%] left-[10%] w-[300px] h-[300px] bg-kiliwa-gold/5 rounded-full blur-[100px] animate-orb"></div>
+
+    <div class="container-kiliwa relative z-10">
+      <div class="max-w-3xl">
+        <span class="badge-gold mb-6 inline-flex">Machine Translation</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold font-display text-white leading-tight mb-6">
+          Translate Across <span class="text-gradient-gold">African Languages</span>
+        </h1>
+        <p class="text-white/60 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl">
+          High-quality machine translation for 50+ African languages. Translate between any pair —
+          not just to and from English. Context-aware, culturally sensitive, production-ready.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a routerLink="/signup" class="btn-primary">
+            Start Translating
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+          <a routerLink="/demo" class="btn-secondary">Book a Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4 kiliwa-wax-bg">
+    <div class="container-kiliwa relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+          Translation Features
+        </h2>
+        <p class="text-white/60 text-lg">
+          Purpose-built models that understand African languages at their core —
+          not fine-tuned afterthoughts on global models.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (feature of features; track feature.title) {
+          <div class="glass-card p-6 group card-glow">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
+                 [class]="'bg-kiliwa-' + feature.color + '/10'">
+              <lucide-icon [img]="feature.icon" [size]="20" [class]="'text-kiliwa-' + feature.color"></lucide-icon>
+            </div>
+            <h3 class="text-white font-semibold font-display text-lg mb-2">{{ feature.title }}</h3>
+            <p class="text-white/50 text-sm leading-relaxed">{{ feature.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="kente-divider"></div>
+
+  <section class="relative py-24 px-4">
+    <div class="container-kiliwa">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+          Language Pairs
+        </h2>
+        <p class="text-white/60 text-lg">
+          African-to-African translations — not routed through English.
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
+        @for (pair of pairs; track pair.example) {
+          <div class="glass-card p-5 !rounded-xl">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-white font-medium text-sm">{{ pair.from }}</span>
+              <span class="text-kiliwa-gold">→</span>
+              <span class="text-white font-medium text-sm">{{ pair.to }}</span>
+            </div>
+            <p class="text-white/40 text-sm font-mono">{{ pair.example }}</p>
+          </div>
+        }
+      </div>
+      <p class="text-center text-white/40 text-sm mt-6">1,200+ language pairs supported</p>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4 section-teal-subtle">
+    <div class="container-kiliwa relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+            Integrate Translation Anywhere
+          </h2>
+          <p class="text-white/60 leading-relaxed mb-6">
+            Add multi-language support to your product with a single API call.
+            Batch processing, streaming, and document translation all available.
+          </p>
+          <a routerLink="/docs" class="btn-teal">
+            Read the Docs
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+        </div>
+        <div class="glass-card p-0 overflow-hidden">
+          <div class="flex items-center gap-2 px-4 py-3 border-b border-white/10">
+            <div class="w-3 h-3 rounded-full bg-kiliwa-coral/60"></div>
+            <div class="w-3 h-3 rounded-full bg-kiliwa-gold/60"></div>
+            <div class="w-3 h-3 rounded-full bg-kiliwa-teal/60"></div>
+            <span class="text-white/40 text-xs ml-2 font-mono">translate.py</span>
+          </div>
+          <pre class="p-5 text-sm leading-relaxed overflow-x-auto"><code class="text-white/80 font-mono">{{ codeExample }}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4 overflow-hidden">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="container-kiliwa relative z-10 text-center">
+      <div class="max-w-2xl mx-auto">
+        <div class="kente-divider max-w-xs mx-auto mb-10 rounded-full"></div>
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+          Break Language Barriers <span class="text-gradient-gold">Across Africa</span>
+        </h2>
+        <p class="text-white/60 text-lg mb-10">
+          500,000 characters free every month. Start translating today.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a routerLink="/signup" class="btn-primary">
+            Try Kiliwa Translate
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+          <a routerLink="/pricing" class="btn-secondary">View Pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

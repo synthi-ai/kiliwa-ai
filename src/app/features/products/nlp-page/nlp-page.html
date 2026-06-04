@@ -1,0 +1,130 @@
+<main class="min-h-screen bg-kiliwa-navy">
+
+  <section class="relative py-32 px-4 overflow-hidden">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="absolute bottom-[10%] left-[5%] w-[350px] h-[350px] bg-kiliwa-coral/5 rounded-full blur-[100px] animate-orb"></div>
+
+    <div class="container-kiliwa relative z-10">
+      <div class="max-w-3xl">
+        <span class="badge-coral mb-6 inline-flex">Natural Language Processing</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold font-display text-white leading-tight mb-6">
+          Understand Text in <span class="text-gradient">African Languages</span>
+        </h1>
+        <p class="text-white/60 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl">
+          Sentiment analysis, entity recognition, text classification, and more — purpose-built
+          for the linguistic complexity of the African continent.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a routerLink="/signup" class="btn-primary">
+            Try Kiliwa NLP
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+          <a routerLink="/demo" class="btn-secondary">Book a Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4 kiliwa-wax-bg">
+    <div class="container-kiliwa relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+          NLP Capabilities
+        </h2>
+        <p class="text-white/60 text-lg">
+          Every model is trained on African language datasets — not translated from English.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (cap of capabilities; track cap.title) {
+          <div class="glass-card p-6 group card-glow">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
+                 [class]="'bg-kiliwa-' + cap.color + '/10'">
+              <lucide-icon [img]="cap.icon" [size]="20" [class]="'text-kiliwa-' + cap.color"></lucide-icon>
+            </div>
+            <h3 class="text-white font-semibold font-display text-lg mb-2">{{ cap.title }}</h3>
+            <p class="text-white/50 text-sm leading-relaxed">{{ cap.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="kente-divider"></div>
+
+  <section class="relative py-24 px-4 section-teal-subtle">
+    <div class="container-kiliwa relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+            Simple, Powerful API
+          </h2>
+          <p class="text-white/60 leading-relaxed mb-6">
+            Analyze text with a single API call. Our models handle tokenization, morphological
+            analysis, and language-specific preprocessing automatically.
+          </p>
+          <div class="flex flex-wrap gap-3 mb-8">
+            <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70 text-xs font-medium">Python</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70 text-xs font-medium">Node.js</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70 text-xs font-medium">REST API</span>
+          </div>
+          <a routerLink="/docs" class="btn-teal">
+            Read the Docs
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+        </div>
+        <div class="glass-card p-0 overflow-hidden">
+          <div class="flex items-center gap-2 px-4 py-3 border-b border-white/10">
+            <div class="w-3 h-3 rounded-full bg-kiliwa-coral/60"></div>
+            <div class="w-3 h-3 rounded-full bg-kiliwa-gold/60"></div>
+            <div class="w-3 h-3 rounded-full bg-kiliwa-teal/60"></div>
+            <span class="text-white/40 text-xs ml-2 font-mono">analyze.py</span>
+          </div>
+          <pre class="p-5 text-sm leading-relaxed overflow-x-auto"><code class="text-white/80 font-mono">{{ codeExample }}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4">
+    <div class="container-kiliwa">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+          Real-World Use Cases
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        @for (uc of useCases; track uc.title) {
+          <div class="glass-card p-8">
+            <div class="text-kiliwa-teal text-xs uppercase tracking-widest font-semibold mb-3">{{ uc.industry }}</div>
+            <h3 class="text-white font-bold font-display text-lg mb-3">{{ uc.title }}</h3>
+            <p class="text-white/50 text-sm leading-relaxed">{{ uc.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4 overflow-hidden">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="container-kiliwa relative z-10 text-center">
+      <div class="max-w-2xl mx-auto">
+        <div class="kente-divider max-w-xs mx-auto mb-10 rounded-full"></div>
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+          Start Analyzing <span class="text-gradient">African Text</span>
+        </h2>
+        <p class="text-white/60 text-lg mb-10">
+          10,000 free API calls every month. Build with African NLP today.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a routerLink="/signup" class="btn-primary">
+            Try Kiliwa NLP
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+          <a routerLink="/pricing" class="btn-secondary">View Pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,92 @@
+<main class="min-h-screen bg-kiliwa-navy">
+
+  <section class="relative py-32 px-4 overflow-hidden">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="container-kiliwa relative z-10 text-center">
+      <div class="max-w-3xl mx-auto">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold font-display text-white leading-tight mb-6">
+          Simple, Transparent <span class="text-gradient">Pricing</span>
+        </h1>
+        <p class="text-white/60 text-lg md:text-xl leading-relaxed">
+          Start free. Scale as you grow. No hidden fees, no surprises.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative px-4 -mt-8 pb-24">
+    <div class="container-kiliwa">
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        @for (plan of plans; track plan.name) {
+          <div class="glass-card p-8 flex flex-col"
+               [class.border-kiliwa-teal]="plan.highlight"
+               [class.border-2]="plan.highlight">
+            @if (plan.highlight) {
+              <div class="badge-teal self-start mb-4 !text-xs">Most Popular</div>
+            }
+            <h3 class="text-xl font-bold font-display text-white mb-1">{{ plan.name }}</h3>
+            <p class="text-white/50 text-sm mb-6">{{ plan.description }}</p>
+            <div class="mb-6">
+              <span class="text-4xl font-bold font-display text-white">{{ plan.price }}</span>
+              @if (plan.period) {
+                <span class="text-white/40 text-sm">{{ plan.period }}</span>
+              }
+            </div>
+            <a routerLink="/signup" [class]="plan.ctaClass + ' text-center justify-center w-full mb-8'">
+              {{ plan.cta }}
+              <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+            </a>
+            <ul class="space-y-3 flex-1">
+              @for (feature of plan.features; track feature) {
+                <li class="flex items-start gap-3 text-sm text-white/70">
+                  <lucide-icon [img]="Check" [size]="16" class="text-kiliwa-teal flex-shrink-0 mt-0.5"></lucide-icon>
+                  {{ feature }}
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="kente-divider"></div>
+
+  <section class="relative py-24 px-4 kiliwa-wax-bg">
+    <div class="container-kiliwa relative z-10">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-12 text-center">
+          Frequently Asked Questions
+        </h2>
+        <div class="space-y-6">
+          @for (faq of faqs; track faq.question) {
+            <div class="glass-card p-6">
+              <h3 class="text-white font-semibold font-display mb-3">{{ faq.question }}</h3>
+              <p class="text-white/50 text-sm leading-relaxed">{{ faq.answer }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4 overflow-hidden">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="container-kiliwa relative z-10 text-center">
+      <div class="max-w-2xl mx-auto">
+        <div class="kente-divider max-w-xs mx-auto mb-10 rounded-full"></div>
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+          Need a Custom Plan?
+        </h2>
+        <p class="text-white/60 text-lg mb-10">
+          We work with enterprises across Africa to build custom deployments.
+          On-premise, private cloud, or dedicated infrastructure — let's talk.
+        </p>
+        <a routerLink="/demo" class="btn-primary">
+          Talk to Sales
+          <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>

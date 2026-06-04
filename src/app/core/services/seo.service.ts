@@ -39,6 +39,47 @@ const ROUTE_SEO: Record<string, SeoData> = {
       'Kiliwa AI team, African AI company, Nairobi AI startup, language technology Africa',
     ogType: 'website',
   },
+  '/products/speech': {
+    title: 'Kiliwa Speech — African Speech-to-Text API',
+    description:
+      'Production-ready speech recognition for 50+ African languages. Real-time transcription, code-switching detection, and speaker diarization.',
+    keywords:
+      'African speech-to-text, Swahili transcription, Yoruba ASR, African voice recognition, speech API Africa',
+  },
+  '/products/nlp': {
+    title: 'Kiliwa NLP — Natural Language Processing for African Languages',
+    description:
+      'Sentiment analysis, NER, text classification, and language detection for 50+ African languages. Models trained on African datasets.',
+    keywords:
+      'African NLP, sentiment analysis Africa, named entity recognition, text classification African languages',
+  },
+  '/products/translate': {
+    title: 'Kiliwa Translate — Machine Translation for African Languages',
+    description:
+      'High-quality machine translation for 50+ African languages. 1,200+ language pairs including African-to-African translations.',
+    keywords:
+      'African translation, machine translation Africa, Swahili translator, African language pairs, translate API',
+  },
+  '/pricing': {
+    title: 'Pricing — Kiliwa AI',
+    description:
+      'Simple, transparent pricing for Kiliwa AI APIs. Free tier for developers, scalable plans for startups and enterprises.',
+    keywords: 'Kiliwa AI pricing, African AI API cost, speech-to-text pricing, NLP API pricing',
+  },
+  '/solutions': {
+    title: 'Enterprise Solutions — Kiliwa AI',
+    description:
+      'Language AI solutions for African enterprises. Contact centers, fintech, healthcare, telecoms, and government. On-premise and cloud deployment.',
+    keywords:
+      'enterprise AI Africa, contact center AI, fintech NLP, healthcare AI Africa, multilingual customer service',
+  },
+  '/research': {
+    title: 'Research & Publications — Kiliwa AI',
+    description:
+      'Peer-reviewed research on African NLP, speech recognition, and machine translation. Open datasets and university partnerships.',
+    keywords:
+      'African NLP research, speech recognition papers, machine translation Africa, open datasets African languages',
+  },
   '/404': {
     title: 'Page Not Found — Kiliwa AI',
     description: 'The page you are looking for does not exist.',

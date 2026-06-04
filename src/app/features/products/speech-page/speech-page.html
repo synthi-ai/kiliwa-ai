@@ -1,0 +1,149 @@
+<main class="min-h-screen bg-kiliwa-navy">
+
+  <section class="relative py-32 px-4 overflow-hidden">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="absolute top-[10%] right-[10%] w-[400px] h-[400px] bg-kiliwa-teal/5 rounded-full blur-[100px] animate-orb"></div>
+
+    <div class="container-kiliwa relative z-10">
+      <div class="max-w-3xl">
+        <span class="badge-teal mb-6 inline-flex">Speech-to-Text</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold font-display text-white leading-tight mb-6">
+          Transcribe Every <span class="text-gradient-teal">African Voice</span>
+        </h1>
+        <p class="text-white/60 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl">
+          Production-ready speech recognition built for the linguistic diversity of Africa.
+          Real-time and batch transcription with code-switching, speaker diarization, and
+          support for 50+ languages.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a routerLink="/signup" class="btn-primary">
+            Start Transcribing
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+          <a routerLink="/demo" class="btn-secondary">Book a Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-16 px-4 border-y border-white/5">
+    <div class="container-kiliwa">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        @for (stat of stats; track stat.label) {
+          <div class="text-center">
+            <div class="text-3xl md:text-4xl font-bold font-display text-white mb-2">{{ stat.value }}</div>
+            <div class="text-white/50 text-sm">{{ stat.label }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4 kiliwa-wax-bg">
+    <div class="container-kiliwa relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+          Built for How Africa Speaks
+        </h2>
+        <p class="text-white/60 text-lg">
+          Our speech models are trained on real African audio data — accents, tonal languages,
+          code-switching, and noisy environments included.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (feature of features; track feature.title) {
+          <div class="glass-card p-6 group">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
+                 [class]="'bg-kiliwa-' + feature.color + '/10'">
+              <lucide-icon [img]="feature.icon" [size]="20" [class]="'text-kiliwa-' + feature.color"></lucide-icon>
+            </div>
+            <h3 class="text-white font-semibold font-display text-lg mb-2">{{ feature.title }}</h3>
+            <p class="text-white/50 text-sm leading-relaxed">{{ feature.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="kente-divider"></div>
+
+  <section class="relative py-24 px-4 section-teal-subtle">
+    <div class="container-kiliwa relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+            Integrate in Minutes
+          </h2>
+          <p class="text-white/60 leading-relaxed mb-6">
+            Our Python, Node.js, and Go SDKs make it easy to add African speech recognition
+            to your application. RESTful API and WebSocket endpoints for real-time streaming.
+          </p>
+          <div class="flex flex-wrap gap-3 mb-8">
+            <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70 text-xs font-medium">Python</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70 text-xs font-medium">Node.js</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70 text-xs font-medium">Go</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70 text-xs font-medium">WebSocket</span>
+          </div>
+          <a routerLink="/docs" class="btn-teal">
+            Read the Docs
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+        </div>
+        <div class="glass-card p-0 overflow-hidden">
+          <div class="flex items-center gap-2 px-4 py-3 border-b border-white/10">
+            <div class="w-3 h-3 rounded-full bg-kiliwa-coral/60"></div>
+            <div class="w-3 h-3 rounded-full bg-kiliwa-gold/60"></div>
+            <div class="w-3 h-3 rounded-full bg-kiliwa-teal/60"></div>
+            <span class="text-white/40 text-xs ml-2 font-mono">transcribe.py</span>
+          </div>
+          <pre class="p-5 text-sm leading-relaxed overflow-x-auto"><code class="text-white/80 font-mono">{{ codeExample }}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4">
+    <div class="container-kiliwa">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+          Supported Languages
+        </h2>
+        <p class="text-white/60 text-lg">
+          Growing coverage across the continent — with new languages added every quarter.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 max-w-5xl mx-auto">
+        @for (lang of languages; track lang.code) {
+          <div class="glass-card p-4 text-center !rounded-xl">
+            <div class="text-white font-medium text-sm mb-1">{{ lang.name }}</div>
+            <div class="text-white/40 text-xs">{{ lang.region }}</div>
+          </div>
+        }
+      </div>
+      <p class="text-center text-white/40 text-sm mt-6">+ 38 more languages in production</p>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4 overflow-hidden">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="container-kiliwa relative z-10 text-center">
+      <div class="max-w-2xl mx-auto">
+        <div class="kente-divider max-w-xs mx-auto mb-10 rounded-full"></div>
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+          Ready to <span class="text-gradient">Start Transcribing?</span>
+        </h2>
+        <p class="text-white/60 text-lg mb-10">
+          Get 60 minutes of free transcription every month. No credit card required.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a routerLink="/signup" class="btn-primary">
+            Try Kiliwa Speech
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+          <a routerLink="/pricing" class="btn-secondary">View Pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

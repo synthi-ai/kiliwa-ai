@@ -1,0 +1,120 @@
+<main class="min-h-screen bg-kiliwa-navy">
+
+  <section class="relative py-32 px-4 overflow-hidden">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="absolute top-[20%] right-[5%] w-[400px] h-[400px] bg-kiliwa-teal/5 rounded-full blur-[100px] animate-orb"></div>
+    <div class="absolute bottom-[10%] left-[10%] w-[300px] h-[300px] bg-kiliwa-coral/5 rounded-full blur-[80px] animate-orb-delayed"></div>
+
+    <div class="container-kiliwa relative z-10">
+      <div class="max-w-3xl">
+        <span class="badge-teal mb-6 inline-flex">Enterprise</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold font-display text-white leading-tight mb-6">
+          Language AI for <span class="text-gradient">African Enterprise</span>
+        </h1>
+        <p class="text-white/60 text-lg md:text-xl leading-relaxed mb-8 max-w-2xl">
+          From contact centers to fintech, Kiliwa AI powers the language infrastructure
+          that African enterprises need to serve customers in their own languages.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a routerLink="/demo" class="btn-primary">
+            Talk to Sales
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+          <a routerLink="/pricing" class="btn-secondary">View Pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-16 px-4 border-y border-white/5">
+    <div class="container-kiliwa">
+      <p class="text-white/40 text-xs uppercase tracking-widest text-center mb-8">Trusted by leading African enterprises</p>
+      <div class="flex items-center justify-center gap-12 flex-wrap">
+        @for (partner of partners; track partner) {
+          <span class="text-white/30 font-display font-semibold text-lg">{{ partner }}</span>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4 kiliwa-wax-bg">
+    <div class="container-kiliwa relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+          Solutions by Industry
+        </h2>
+        <p class="text-white/60 text-lg">
+          Purpose-built AI solutions for the sectors driving Africa's digital transformation.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        @for (industry of industries; track industry.title) {
+          <div class="glass-card p-8 group card-glow flex flex-col">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+                 [class]="'bg-kiliwa-' + industry.color + '/10'">
+              <lucide-icon [img]="industry.icon" [size]="24" [class]="'text-kiliwa-' + industry.color"></lucide-icon>
+            </div>
+            <h3 class="text-xl font-bold font-display text-white mb-3">{{ industry.title }}</h3>
+            <p class="text-white/50 text-sm leading-relaxed mb-6 flex-1">{{ industry.description }}</p>
+            <ul class="space-y-2">
+              @for (metric of industry.metrics; track metric) {
+                <li class="flex items-center gap-2 text-xs">
+                  <span class="w-1.5 h-1.5 rounded-full flex-shrink-0" [class]="'bg-kiliwa-' + industry.color"></span>
+                  <span class="text-white/60">{{ metric }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="kente-divider"></div>
+
+  <section class="relative py-24 px-4">
+    <div class="container-kiliwa">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+          Deployment Options
+        </h2>
+        <p class="text-white/60 text-lg">
+          Choose the infrastructure that fits your security and compliance requirements.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        @for (option of deploymentOptions; track option.title) {
+          <div class="glass-card p-8 text-center">
+            <h3 class="text-xl font-bold font-display text-white mb-3">{{ option.title }}</h3>
+            <p class="text-white/50 text-sm leading-relaxed">{{ option.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-kiliwa-gold via-kiliwa-gold-bright to-kiliwa-gold"></div>
+    <div class="absolute inset-0 opacity-10"
+         style="background-image: radial-gradient(circle, #0a1428 1px, transparent 1px); background-size: 20px 20px;">
+    </div>
+    <div class="container-kiliwa relative z-10 text-center">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-kiliwa-navy mb-6">
+          Ready to Transform Your Business?
+        </h2>
+        <p class="text-kiliwa-navy/70 text-lg mb-10">
+          Our solutions team will design a custom deployment tailored to your industry,
+          scale, and compliance requirements.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a routerLink="/demo" class="bg-kiliwa-navy text-white px-8 py-3.5 rounded-lg font-semibold text-sm inline-flex items-center gap-2 hover:bg-kiliwa-navy-light transition-colors">
+            Schedule a Consultation
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

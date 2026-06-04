@@ -1,0 +1,151 @@
+<main class="min-h-screen bg-kiliwa-navy">
+
+  <section class="relative py-32 px-4 overflow-hidden">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="container-kiliwa relative z-10 text-center">
+      <div class="max-w-3xl mx-auto">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold font-display text-white leading-tight mb-6">
+          Open Research, <span class="text-gradient">Real Impact</span>
+        </h1>
+        <p class="text-white/60 text-lg md:text-xl leading-relaxed">
+          Every Kiliwa product is built on peer-reviewed research. We publish openly,
+          release datasets, and collaborate with universities across Africa.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-16 px-4 border-y border-white/5">
+    <div class="container-kiliwa">
+      <div class="grid grid-cols-3 gap-8 max-w-3xl mx-auto">
+        <div class="text-center">
+          <div class="text-3xl font-bold font-display text-white mb-2">30+</div>
+          <div class="text-white/50 text-sm">Publications</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-bold font-display text-white mb-2">15</div>
+          <div class="text-white/50 text-sm">University Partners</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-bold font-display text-white mb-2">3</div>
+          <div class="text-white/50 text-sm">Open Datasets</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4 kiliwa-wax-bg">
+    <div class="container-kiliwa relative z-10">
+      <div class="flex items-center gap-3 mb-12">
+        <lucide-icon [img]="BookOpen" [size]="24" class="text-kiliwa-teal"></lucide-icon>
+        <h2 class="text-3xl font-bold font-display text-white">Publications</h2>
+      </div>
+
+      <div class="space-y-6 max-w-4xl">
+        @for (pub of publications; track pub.title) {
+          <div class="glass-card p-6 group">
+            <div class="flex flex-wrap items-center gap-3 mb-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full"
+                    [class]="'badge-' + pub.tagColor">{{ pub.tag }}</span>
+              <span class="text-white/40 text-xs font-mono">{{ pub.venue }} · {{ pub.year }}</span>
+            </div>
+            <h3 class="text-white font-semibold font-display text-lg mb-2 group-hover:text-kiliwa-teal transition-colors">
+              {{ pub.title }}
+            </h3>
+            <p class="text-white/40 text-sm mb-3">{{ pub.authors }}</p>
+            <p class="text-white/50 text-sm leading-relaxed">{{ pub.abstract }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="kente-divider"></div>
+
+  <section class="relative py-24 px-4">
+    <div class="container-kiliwa">
+      <div class="flex items-center gap-3 mb-12">
+        <lucide-icon [img]="Database" [size]="24" class="text-kiliwa-gold"></lucide-icon>
+        <h2 class="text-3xl font-bold font-display text-white">Open Datasets</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl">
+        @for (ds of datasets; track ds.name) {
+          <div class="glass-card p-8 group card-glow">
+            <h3 class="text-xl font-bold font-display text-white mb-3">{{ ds.name }}</h3>
+            <p class="text-white/50 text-sm leading-relaxed mb-6">{{ ds.description }}</p>
+            <div class="space-y-2 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-white/40">Size</span>
+                <span class="text-white/70 font-medium">{{ ds.size }}</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-white/40">Coverage</span>
+                <span class="text-white/70 font-medium">{{ ds.languages }}</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4 kiliwa-wax-bg">
+    <div class="container-kiliwa relative z-10">
+      <div class="flex items-center gap-3 mb-12">
+        <lucide-icon [img]="GraduationCap" [size]="24" class="text-kiliwa-coral"></lucide-icon>
+        <h2 class="text-3xl font-bold font-display text-white">Collaborate With Us</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 max-w-4xl">
+        <div class="glass-card p-8">
+          <h3 class="text-xl font-bold font-display text-white mb-3">Research Grants</h3>
+          <p class="text-white/50 text-sm leading-relaxed mb-6">
+            We fund independent research on African NLP, speech processing, and machine translation.
+            Annual grants of $5,000 – $25,000 for African researchers and graduate students.
+          </p>
+          <a href="mailto:research&#64;kiliwa.ai" class="text-kiliwa-teal text-sm font-medium inline-flex items-center gap-2 hover:gap-3 transition-all">
+            Apply for a Grant
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+        </div>
+        <div class="glass-card p-8">
+          <h3 class="text-xl font-bold font-display text-white mb-3">University Partnerships</h3>
+          <p class="text-white/50 text-sm leading-relaxed mb-6">
+            We partner with African universities for data collection, model evaluation, and internship
+            programs. 15 active partnerships across Kenya, Nigeria, South Africa, Ghana, and Senegal.
+          </p>
+          <a href="mailto:partnerships&#64;kiliwa.ai" class="text-kiliwa-teal text-sm font-medium inline-flex items-center gap-2 hover:gap-3 transition-all">
+            Become a Partner
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-24 px-4 overflow-hidden">
+    <div class="absolute inset-0 hero-gradient"></div>
+    <div class="container-kiliwa relative z-10 text-center">
+      <div class="max-w-2xl mx-auto">
+        <div class="kente-divider max-w-xs mx-auto mb-10 rounded-full"></div>
+        <h2 class="text-3xl md:text-4xl font-bold font-display text-white mb-6">
+          Join the <span class="text-gradient">African AI Community</span>
+        </h2>
+        <p class="text-white/60 text-lg mb-10">
+          Follow our research, access open datasets, and contribute to building
+          AI that works for African languages.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a routerLink="/signup" class="btn-primary">
+            Get API Access
+            <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
+          </a>
+          <a href="mailto:research&#64;kiliwa.ai" class="btn-secondary">
+            Contact Research Team
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
